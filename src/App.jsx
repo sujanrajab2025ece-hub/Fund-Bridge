@@ -1,31 +1,44 @@
 
-import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./Navbar";
+import SideBar from "./components/Layout/SideBar";
 
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import Contact from "./Pages/Contact";
-
-import SignIn from "./Pages/SignIn";
-import SignUp from "./Pages/SignUp";
-
-import "./App.css";
+import Dashboard from "./Pages/Dashboard";
+import Startups from "./Pages/Startups";
+import Investors from "./Pages/Investors";
+import FundingRequests from "./Pages/FundingRequests";
+import Tasks from "./Pages/Tasks";
+import Settings from "./Pages/Settings";
+import Profile from "./Pages/Profile";
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
+      <div className="min-h-screen bg-gray-100">
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-    
-        <Route path="/signin" element={<SignIn />} />
-        <Route path="/signup" element={<SignUp />} />
-      </Routes>
+        <Navbar />
+
+        <div className="flex">
+
+          <div className="hidden md:block">
+            <SideBar />
+          </div>
+
+          <main className="flex-1 min-w-0 p-5 md:p-8">
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/startups" element={<Startups />} />
+              <Route path="/investors" element={<Investors />} />
+              <Route path="/funding-requests" element={<FundingRequests />} />
+              <Route path="/tasks" element={<Tasks />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/profile" element={<Profile />} />
+            </Routes>
+          </main>
+
+        </div>
+      </div>
     </BrowserRouter>
   );
 }
